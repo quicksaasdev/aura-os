@@ -1,0 +1,23 @@
+--- AURA OS DATABASE INSPECTION ---
+
+📦 MERCHANTS (1)
+- [e946a860-84d2-4310-8a96-3c86c93b52eb] Cmdr Verify (commander.1767524993292@sovereign-aura.ai)
+  Balance: $550000.00 | Pending Refunds: $0.00
+
+📦 PRODUCTS (3)
+- AetherFlow Verified Logistics Network (V-Net) (Qty: 0, SKU: GEN-1767524996174-233)
+- AetherFlow Verified Logistics Network (V-Net) (Qty: 0, SKU: GEN-1767524996414-677)
+- AetherFlow Verified Logistics Network (V-Net) (Qty: 0, SKU: GEN-1767524996519-545)
+
+📦 SUPPLIERS (3)
+- Titan Global Freight Group (Lead: 60 days)
+- Nexus Trust Ledger (Lead: 90 days)
+- Horizon Dispatch AI (Lead: 45 days)
+
+📦 RECENT POs (Top 5)
+- [DRAFT] 50x AetherFlow Verified Logistics Network (V-Net) ($55000)
+- [DRAFT] 50x AetherFlow Verified Logistics Network (V-Net) ($55000)
+- [DRAFT] 50x AetherFlow Verified Logistics Network (V-Net) ($55000)
+
+📦 RECENT AUDIT LOGS (Top 5)
+- [DIRECTOR] GENESIS_BLUEPRINT (COMPLETED)

@@ -1,0 +1,232 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model Merchant {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  name           String?
+  intent         String?
+  created_at     DateTime @default(now())
+  vessel_source  String   @default("SCRATCH") // SHOPIFY, WOO, SCRATCH
+  
+  // Vessel Integrations (Encrypted in prod, plain for prototype)
+  shopify_domain       String?
+  shopify_access_token String?
+  
+  // Multi-Tenancy Links
+  products       Product[]
+  orders         PurchaseOrder[]
+  financial_account FinancialAccount?
+  audit_logs     AgentAuditLog[]
+  authenticators Authenticator[]
+  suppliers      Supplier[]
+  marketing_events MarketingEvent[]
+  customers      Customer[]
+
+  @@map("merchants")
+}
+
+model Authenticator {
+  credentialID         String  @id @map("credential_id")
+  credentialPublicKey  String  @map("credential_public_key")
+  counter              BigInt
+  credentialDeviceType String  @map("credential_device_type")
+  credentialBackedUp   Boolean @map("credential_backed_up")
+  transports           String? // Stored as CSV string
+
+  merchant_id          String
+  merchant             Merchant @relation(fields: [merchant_id], references: [id], onDelete: Cascade)
+
+  @@index([merchant_id])
+  @@map("authenticators")
+}
+
+model Product {
+  id            String   @id @default(uuid())
+  sku           String   @unique
+  name          String
+  current_stock Int
+  reorder_point Int
+  unit_cost     Float
+  retail_price  Float
+  supplier_id   String?
+  supplier      Supplier? @relation(fields: [supplier_id], references: [id])
+  
+  // Multi-Tenancy
+  merchant_id   String?
+  merchant      Merchant? @relation(fields: [merchant_id], references: [id])
+  
+  creative_assets CreativeAsset[]
+  purchase_orders PurchaseOrder[]
+  audit_logs      AgentAuditLog[]
+  
+  // Sovereign Data
+  sales_velocity Float @default(0)
+
+  @@map("products")
+}
+
+model Supplier {
+  id               String          @id @default(uuid())
+  name             String
+  contact_email    String
+  lead_time_days   Int
+  min_order_quantity Int
+  purchase_orders  PurchaseOrder[]
+  products         Product[]
+
+  // Multi-Tenancy (Fix 1: Data Leak Remediation)
+  merchant_id      String
+  merchant         Merchant        @relation(fields: [merchant_id], references: [id])
+
+  @@map("suppliers")
+}
+
+enum PurchaseOrderStatus {
+  DRAFT
+  SENT
+  RECEIVED
+}
+
+model PurchaseOrder {
+  id              String              @id @default(uuid())
+  supplier_id     String
+  supplier        Supplier            @relation(fields: [supplier_id], references: [id])
+  status          PurchaseOrderStatus
+  total_cost      Float
+  vision_verified Boolean
+  product_id      String?
+  product         Product?            @relation(fields: [product_id], references: [id])
+  quantity        Int                 @default(0) 
+
+  // Multi-Tenancy
+  merchant_id     String?
+  merchant        Merchant?           @relation(fields: [merchant_id], references: [id])
+
+  // Sovereign Dates for Lead Time Calibration
+  created_at      DateTime            @default(now())
+  sent_at         DateTime?
+  verified_at     DateTime?
+
+  creative_assets CreativeAsset[]
+
+  @@map("purchase_orders")
+}
+
+enum AgentType {
+  SOURCING
+  CREATIVE
+  DIRECTOR
+  LOGISTICS
+}
+
+enum AuditLogStatus {
+  PENDING
+  AUTHORIZED
+  DISMISSED
+  COMPLETED
+}
+
+model AgentAuditLog {
+  id             String         @id @default(uuid())
+  agent_type     AgentType
+  action_taken   String
+  reasoning_path Json           @db.JsonB
+  status         AuditLogStatus @default(PENDING)
+  created_at     DateTime       @default(now())
+  
+  // Multi-Tenancy
+  merchant_id    String?
+  merchant       Merchant?      @relation(fields: [merchant_id], references: [id])
+
+  // Ghost PO Protection (Relational Indexing)
+  product_id     String?
+  product        Product?       @relation(fields: [product_id], references: [id])
+
+
+  @@map("agent_audit_logs")
+}
+
+model CreativeAsset {
+  id          String   @id @default(uuid())
+  product_id  String
+  product     Product  @relation(fields: [product_id], references: [id])
+  type        String   
+  content     String   @db.Text
+  generated_at DateTime @default(now())
+  
+  purchase_order_id String?
+  purchase_order PurchaseOrder? @relation(fields: [purchase_order_id], references: [id])
+  status         String   @default("STAGED")
+  
+  // Sovereign Efficacy Metrics
+  baseline_velocity Float?
+  performance_score Float? 
+
+  @@map("creative_assets")
+}
+
+model FinancialAccount {
+  id                  String   @id @default(uuid())
+  balance             Float
+  fixed_overhead      Float
+  operational_reserve Float    
+  pending_refunds     Float    @default(0.0) 
+  updated_at          DateTime @default(now())
+  
+  // Multi-Tenancy & Fee Tracking
+  merchant_id         String   @unique
+  merchant            Merchant @relation(fields: [merchant_id], references: [id])
+  revenue_attribution Json?    @db.JsonB // Tracks "2% Success Fee" lineage
+
+  @@map("financial_accounts")
+}
+
+model MarketingEvent {
+  id          String   @id @default(uuid())
+  platform    String   // "FACEBOOK", "GOOGLE", "TIKTOK", "EMAIL"
+  campaign    String
+  spend       Float
+  impressions Int
+  clicks      Int
+  date        DateTime @default(now())
+  
+  // Multi-Tenancy
+  merchant_id String
+  merchant    Merchant @relation(fields: [merchant_id], references: [id])
+
+  @@map("marketing_events")
+}
+
+model Customer {
+  id          String   @id @default(uuid())
+  shopify_id  String
+  
+  first_name  String?
+  last_name   String?
+  email       String?
+  total_spent Float    @default(0.0)
+  orders_count Int     @default(0)
+  currency    String   @default("USD")
+  last_seen   DateTime @default(now())
+  
+  merchant_id String
+  merchant    Merchant @relation(fields: [merchant_id], references: [id])
+
+  @@map("customers")
+  @@unique([merchant_id, shopify_id])
+}

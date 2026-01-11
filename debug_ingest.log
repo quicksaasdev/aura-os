@@ -1,0 +1,30 @@
+[2026-01-06T11:55:36.657Z] Triggering Auto-Ingest for Merchant: 31bf5408-e8a3-4b84-8f8b-8694d9add875
+[2026-01-06T11:55:36.657Z] Token Present: true
+[2026-01-06T11:55:36.658Z] Token Length: 129
+[2026-01-06T11:55:36.658Z] Shop Domain: aura-96313.myshopify.com
+[2026-01-06T11:55:36.659Z] Calling VesselIngestor.ingestCatalog...
+[2026-01-06T11:55:38.302Z] Ingestion Result: {"success":false,"error":{"name":"PrismaClientValidationError","clientVersion":"7.2.0"}}
+[2026-01-06T11:58:55.020Z] Triggering Auto-Ingest for Merchant: b5637cbd-4acc-4055-8b97-5595404ead23
+[2026-01-06T11:58:55.020Z] Token Present: true
+[2026-01-06T11:58:55.020Z] Token Length: 129
+[2026-01-06T11:58:55.020Z] Shop Domain: aura-96313.myshopify.com
+[2026-01-06T11:58:55.023Z] Calling VesselIngestor.ingestCatalog...
+[2026-01-06T11:58:56.992Z] Ingestion Result: {"success":false,"error":"\nInvalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].supplier.findFirst()` invocation in\n/Users/garima/Aura/aura-os/.next/dev/server/chunks/ssr/src_d1a257f3._.js:191:184\n\n  188 let supplierId = vendorMap.get(vendorName);\n  189 if (!supplierId) {\n  190     // Check DB for existing supplier for this merchant\n→ 191     const existingSupplier = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].supplier.findFirst({\n            where: {\n              name: \"Snowboard Vendor\",\n              merchant_id: \"b5637cbd-4acc-4055-8b97-5595404ead23\",\n              ~~~~~~~~~~~\n          ?   AND?: SupplierWhereInput | SupplierWhereInput[],\n          ?   OR?: SupplierWhereInput[],\n          ?   NOT?: SupplierWhereInput | SupplierWhereInput[],\n          ?   id?: StringFilter | String,\n          ?   contact_email?: StringFilter | String,\n          ?   lead_time_days?: IntFilter | Int,\n          ?   min_order_quantity?: IntFilter | Int,\n          ?   purchase_orders?: PurchaseOrderListRelationFilter,\n          ?   products?: ProductListRelationFilter\n            }\n          })\n\nUnknown argument `merchant_id`. Available options are marked with ?."}
+[2026-01-06T12:01:29.239Z] Triggering Auto-Ingest for Merchant: 07d82573-201e-41be-b90a-f698843d35dc
+[2026-01-06T12:01:29.240Z] Token Present: true
+[2026-01-06T12:01:29.240Z] Token Length: 129
+[2026-01-06T12:01:29.240Z] Shop Domain: aura-96313.myshopify.com
+[2026-01-06T12:01:29.240Z] Calling VesselIngestor.ingestCatalog...
+[2026-01-06T12:01:31.021Z] Ingestion Result: {"success":false,"error":"\nInvalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].supplier.findFirst()` invocation in\n/Users/garima/Aura/aura-os/.next/dev/server/chunks/ssr/src_d1a257f3._.js:191:184\n\n  188 let supplierId = vendorMap.get(vendorName);\n  189 if (!supplierId) {\n  190     // Check DB for existing supplier for this merchant\n→ 191     const existingSupplier = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].supplier.findFirst({\n            where: {\n              name: \"Snowboard Vendor\",\n              merchant_id: \"07d82573-201e-41be-b90a-f698843d35dc\",\n              ~~~~~~~~~~~\n          ?   AND?: SupplierWhereInput | SupplierWhereInput[],\n          ?   OR?: SupplierWhereInput[],\n          ?   NOT?: SupplierWhereInput | SupplierWhereInput[],\n          ?   id?: StringFilter | String,\n          ?   contact_email?: StringFilter | String,\n          ?   lead_time_days?: IntFilter | Int,\n          ?   min_order_quantity?: IntFilter | Int,\n          ?   purchase_orders?: PurchaseOrderListRelationFilter,\n          ?   products?: ProductListRelationFilter\n            }\n          })\n\nUnknown argument `merchant_id`. Available options are marked with ?."}
+[2026-01-06T12:04:40.099Z] Triggering Auto-Ingest for Merchant: 744ca337-c7d1-4e1f-b414-60d9b27ba9c2
+[2026-01-06T12:04:40.099Z] Token Present: true
+[2026-01-06T12:04:40.099Z] Token Length: 129
+[2026-01-06T12:04:40.099Z] Shop Domain: aura-96313.myshopify.com
+[2026-01-06T12:04:40.101Z] Calling VesselIngestor.ingestCatalog...
+[2026-01-06T12:04:42.389Z] Ingestion Result: {"success":false,"error":"\nInvalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].supplier.findFirst()` invocation in\n/Users/garima/Aura/aura-os/.next/dev/server/chunks/ssr/src_d1a257f3._.js:191:184\n\n  188 let supplierId = vendorMap.get(vendorName);\n  189 if (!supplierId) {\n  190     // Check DB for existing supplier for this merchant\n→ 191     const existingSupplier = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].supplier.findFirst({\n            where: {\n              name: \"Snowboard Vendor\",\n              merchant_id: \"744ca337-c7d1-4e1f-b414-60d9b27ba9c2\",\n              ~~~~~~~~~~~\n          ?   AND?: SupplierWhereInput | SupplierWhereInput[],\n          ?   OR?: SupplierWhereInput[],\n          ?   NOT?: SupplierWhereInput | SupplierWhereInput[],\n          ?   id?: StringFilter | String,\n          ?   contact_email?: StringFilter | String,\n          ?   lead_time_days?: IntFilter | Int,\n          ?   min_order_quantity?: IntFilter | Int,\n          ?   purchase_orders?: PurchaseOrderListRelationFilter,\n          ?   products?: ProductListRelationFilter\n            }\n          })\n\nUnknown argument `merchant_id`. Available options are marked with ?."}
+[2026-01-06T12:13:48.425Z] Triggering Auto-Ingest for Merchant: 6254123e-6c8d-470a-b18d-7c0e898609d1
+[2026-01-06T12:13:48.425Z] Token Present: true
+[2026-01-06T12:13:48.425Z] Token Length: 129
+[2026-01-06T12:13:48.425Z] Shop Domain: aura-96313.myshopify.com
+[2026-01-06T12:13:48.428Z] Calling VesselIngestor.ingestCatalog...
+[2026-01-06T12:13:50.157Z] Ingestion Result: {"success":true,"count":15}
